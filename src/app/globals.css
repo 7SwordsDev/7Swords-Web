@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color palette */
+  --color-background:    #0A0A0A;
+  --color-surface:       #111111;
+  --color-surface-2:     #1A1A1A;
+  --color-surface-3:     #222222;
+  --color-border:        #222222;
+  --color-border-subtle: #1A1A1A;
+  --color-accent:        #FF6B35;
+  --color-accent-hover:  #FF8555;
+  --color-accent-dim:    #FF6B3520;
+  --color-text:          #EAEAEA;
+  --color-text-muted:    #888888;
+  --color-text-dim:      #555555;
+
+  /* Typography */
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body:    var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Border radius */
+  --radius-xl:  0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+
+  /* Shadows / Glow */
+  --shadow-accent-sm: 0 0 16px rgba(255,107,53,0.25);
+  --shadow-accent-md: 0 0 32px rgba(255,107,53,0.20), 0 0 64px rgba(255,107,53,0.10);
+  --shadow-card:      0 4px 24px rgba(0,0,0,0.6), 0 1px 2px rgba(0,0,0,0.8);
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #080808;
+  color: #EAEAEA;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #0A0A0A; }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #FF6B35; }
+
+/* ─── Selection ─────────────────────────────────────────────────────────── */
+::selection { background: rgba(255,107,53,0.25); color: #EAEAEA; }
+
+/* ─── Focus ─────────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #FF6B35;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ─── Noise texture overlay (grain effect for premium dark feel) ─────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ─── Glow utilities ─────────────────────────────────────────────────────── */
+.glow-accent-sm { box-shadow: var(--shadow-accent-sm); }
+.glow-accent-md { box-shadow: var(--shadow-accent-md); }
+.glow-text-accent { text-shadow: 0 0 20px rgba(255,107,53,0.5); }
+
+/* ─── Gradient text ──────────────────────────────────────────────────────── */
+.gradient-text-accent {
+  background: linear-gradient(135deg, #FF6B35 0%, #FF9A6B 50%, #FFB347 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-white {
+  background: linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,0.7) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Gradient border card ───────────────────────────────────────────────── */
+.gradient-border {
+  position: relative;
+  background: #111111;
+  border-radius: 12px;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255,107,53,0.4), transparent 60%, rgba(255,107,53,0.1));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ─── Shimmer animation (for button / loading) ───────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent 25%, rgba(255,255,255,0.08) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite linear;
+}
+
+/* ─── Glow pulse (for accent elements) ──────────────────────────────────── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(255,107,53,0.3); }
+  50%       { box-shadow: 0 0 24px rgba(255,107,53,0.6); }
+}
+.glow-pulse { animation: glow-pulse 2.5s ease-in-out infinite; }
+
+/* ─── Section divider gradient ───────────────────────────────────────────── */
+.divider-glow {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,107,53,0.3) 40%, rgba(255,107,53,0.3) 60%, transparent);
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

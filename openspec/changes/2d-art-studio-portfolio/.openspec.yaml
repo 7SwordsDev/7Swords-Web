@@ -1,0 +1,18 @@
+schema: spec-driven
+name: 2d-art-studio-portfolio
+description: Premium portfolio website for a professional 2D Art Outsourcing Studio
+created: 2026-05-30
+status: proposed
+artifacts:
+  - id: proposal
+    file: proposal.md
+    status: done
+  - id: design
+    file: design.md
+    status: done
+  - id: tasks
+    file: tasks.md
+    status: done
+apply:
+  requires:
+    - tasks
